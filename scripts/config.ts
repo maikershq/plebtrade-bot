@@ -61,7 +61,7 @@ export function validateTelegramConfig(env: SetupEnv): TelegramSetupConfig {
     publicUrl = new URL(publicValue);
   } catch {
     throw new SetupConfigError(
-      `BOT_PUBLIC_URL must be a valid HTTPS origin, such as https://your-worker.workers.dev. See ${docs}`,
+      `BOT_PUBLIC_URL must be a valid HTTPS origin, such as https://bot.pleb.trade. See ${docs}`,
     );
   }
   if (

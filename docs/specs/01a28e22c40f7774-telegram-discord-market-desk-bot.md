@@ -278,7 +278,18 @@ The Worker is a Hono application with default export in
 [`wrangler.toml`](../../wrangler.toml): worker name `plebtrade-bot`, main
 `src/worker.ts`, compatibility date `2026-12-19`, `workers_dev = true`,
 observability enabled, and the non-secret `PLEBTRADE_ORIGIN` variable set to
-`https://pleb.trade`.
+`https://pleb.trade`. The Worker also has the custom-domain route
+`bot.pleb.trade/*` on the `pleb.trade` zone, configured as
+`routes = [{ pattern = "bot.pleb.trade/*", zone_name = "pleb.trade" }]`, while
+`workers_dev = true` keeps the Workers.dev hostname.
+
+As of deployment on 2026-12-19, the Worker is live at
+`https://bot.pleb.trade/` and `https://bot.pleb.trade/health` returned `200`.
+The four runtime bot secrets are not configured yet, so the Telegram and
+Discord webhook routes deliberately return `503` until an operator sets
+`TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `DISCORD_PUBLIC_KEY`, and
+`DISCORD_APPLICATION_ID` and runs both setup scripts. Live chat-channel
+delivery is not verified.
 
 Runtime secrets are `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`,
 `DISCORD_PUBLIC_KEY`, and `DISCORD_APPLICATION_ID`. Setup-only values are
@@ -350,9 +361,10 @@ handlers, the Worker fetch handler, and setup-script entry points.
 
 ## Known limits and follow-up
 
-- Live pleb.trade, Telegram, and Discord credentials were not available in the
-  implementation environment. Live webhook registration, real signatures, and
-  uptime/rate-limit behaviour remain deployment checks.
+- The Worker is deployed as of 2026-12-19, but Telegram and Discord credentials
+  remain unconfigured. Live webhook registration, real signatures, live chat
+  delivery, real API responses, and uptime/rate-limit behaviour remain
+  deployment checks.
 - Cache state is per Worker isolate. It is deliberately best-effort, not a
   global rate limiter.
 - No alerting, subscriptions, history, or persistence is in scope. A future

@@ -15,7 +15,7 @@ import { jsonResponse } from "./helpers";
 
 const TELEGRAM_TOKEN = "123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghi";
 const TELEGRAM_SECRET = "hook_secret-123";
-const PUBLIC_URL = "https://plebtrade-bot.example.workers.dev/";
+const PUBLIC_URL = "https://bot.example/";
 const DISCORD_TOKEN = "discord-bot-token-value";
 const DISCORD_APPLICATION_ID = "123456789012345678";
 
@@ -35,8 +35,8 @@ describe("setup configuration validation", () => {
     expect(validateTelegramConfig(telegramEnv)).toEqual({
       token: TELEGRAM_TOKEN,
       secret: TELEGRAM_SECRET,
-      publicUrl: "https://plebtrade-bot.example.workers.dev",
-      webhookUrl: "https://plebtrade-bot.example.workers.dev/telegram/webhook",
+      publicUrl: "https://bot.example",
+      webhookUrl: "https://bot.example/telegram/webhook",
     });
   });
 
@@ -166,7 +166,7 @@ describe("Telegram setup script", () => {
     expect(webhookUrl).toBe(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/setWebhook`);
     expect(webhookInit.method).toBe("POST");
     expect(JSON.parse(requestBodyText(webhookInit))).toEqual({
-      url: "https://plebtrade-bot.example.workers.dev/telegram/webhook",
+      url: "https://bot.example/telegram/webhook",
       secret_token: TELEGRAM_SECRET,
       allowed_updates: ["message"],
     });
@@ -182,7 +182,7 @@ describe("Telegram setup script", () => {
       commands: telegramCommands,
     });
     expect(result).toEqual({
-      webhookUrl: "https://plebtrade-bot.example.workers.dev/telegram/webhook",
+      webhookUrl: "https://bot.example/telegram/webhook",
       commandCount: telegramCommands.length,
     });
     const printed = logs.join("\n");

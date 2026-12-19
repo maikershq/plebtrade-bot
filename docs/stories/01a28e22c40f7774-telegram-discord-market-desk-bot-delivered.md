@@ -54,6 +54,8 @@ owned by the adapter that understands each platform.
   4096/6000 character budgets.
 - Executable Telegram and Discord setup scripts with validated environment
   configuration, token-safe failure messages, and documentation links.
+- Public custom-domain route `bot.pleb.trade/*` on the `pleb.trade` zone, with
+  `workers_dev = true` retained.
 - CI, public-repository docs, the source-available license, a warning-free
   PlantUML SVG, and a Vitest suite using mocked fetch and generated test-only
   Ed25519 keys.
@@ -113,6 +115,12 @@ The delivery verification was run locally with Node 22.24.0:
   `/`, the fixed `404` JSON for an unknown route, and the fixed `503`
   `telegram_not_configured` body for a POST to the unconfigured Telegram
   webhook.
+- Deployment evidence (2026-12-19): the Worker is live at
+  `https://bot.pleb.trade/` and `https://bot.pleb.trade/health` returned `200`
+  for service `plebtrade-bot`. Telegram and Discord credentials are not
+  configured yet, so `/telegram/webhook` and `/discord/interactions` returned
+  `503`; live chat-channel delivery remains pending operator setup of the four
+  runtime secrets and both setup scripts.
 
 The detailed scenarios live in:
 
@@ -152,9 +160,9 @@ Use this shape when one read-only service must serve several chat platforms:
 
 ## Limits
 
-- Live Telegram, Discord, and pleb.trade credentials were not available. Real
-  webhook registration, real platform signatures, rate limiting, and live API
-  responses were not exercised here.
+- The Worker is deployed, but Telegram and Discord credentials remain
+  unconfigured. Real webhook registration, real platform signatures, live chat
+  delivery, rate limiting, and live API responses were not exercised here.
 - pleb.trade was behind its release-soon page. The endpoint shapes came from
   the documented contract and were encoded as defensive readers; recheck them
   when the live public API opens.

@@ -11,6 +11,18 @@ signing, or trade-execution path.
 
 Data research only. Nothing this bot returns is financial or investment advice.
 
+## Live service
+
+The Worker is deployed at [https://bot.pleb.trade/](https://bot.pleb.trade/),
+with health at
+[https://bot.pleb.trade/health](https://bot.pleb.trade/health). Telegram and
+Discord bot credentials are not configured yet, so both webhook routes
+deliberately return `503` until an operator sets the four runtime secrets
+(`TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `DISCORD_PUBLIC_KEY`, and
+`DISCORD_APPLICATION_ID`) and runs the
+[Telegram](#telegram-webhook) and [Discord](#discord-commands) setup scripts.
+Live chat-channel delivery is not verified yet.
+
 ## Features
 
 - Shared commands for Telegram slash commands and Discord application commands.
@@ -169,7 +181,7 @@ webhook secret. The Worker secret and the setup script value must match.
 ```bash
 export TELEGRAM_BOT_TOKEN="<botfather-token>"
 export TELEGRAM_WEBHOOK_SECRET="<random-webhook-secret>"
-export BOT_PUBLIC_URL="https://<worker-subdomain>.workers.dev"
+export BOT_PUBLIC_URL="https://bot.pleb.trade"
 npm run setup:telegram
 ```
 
@@ -191,8 +203,8 @@ platform can retry.
 
 In the Discord Developer Portal, copy the application id, public key, and bot
 token. Store only the application id and public key in the Worker. Set the
-Interactions Endpoint URL to `https://<worker-subdomain>.workers.dev/discord/interactions`
-and register the global commands:
+Interactions Endpoint URL to `https://bot.pleb.trade/discord/interactions` and
+register the global commands:
 
 ```bash
 export DISCORD_BOT_TOKEN="<developer-portal-bot-token>"
@@ -253,11 +265,13 @@ npm run verify
 npx wrangler deploy
 ```
 
-The Worker is named `plebtrade-bot` and has `workers_dev = true` and
+The Worker is named `plebtrade-bot`. It serves the custom-domain route
+`bot.pleb.trade/*` on the `pleb.trade` zone, keeps `workers_dev = true`, and has
 observability enabled in [wrangler.toml](./wrangler.toml). Wrangler 4.176.0 is
-pinned. After the first deploy, set the runtime secrets and run the Telegram
-and Discord setup steps above. Only deploy to a production destination when
-that action has been explicitly authorised.
+pinned. In a fork or separate deployment, use your own public Worker origin in
+the setup examples. After the first deploy, set the runtime secrets and run the
+Telegram and Discord setup steps above. Only deploy to a production destination
+when that action has been explicitly authorised.
 
 ## Project layout
 

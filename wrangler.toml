@@ -2,6 +2,7 @@ name = "plebtrade-bot"
 main = "src/worker.ts"
 compatibility_date = "2026-12-19"
 workers_dev = true
+routes = [{ pattern = "bot.pleb.trade/*", zone_name = "pleb.trade" }]
 
 [vars]
 PLEBTRADE_ORIGIN = "https://pleb.trade"
