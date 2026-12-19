@@ -1,0 +1,39 @@
+{
+  "name": "plebtrade-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only pleb.trade market research bot for Telegram and Discord, deployed as one Cloudflare Worker.",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "npm run typecheck && wrangler deploy --dry-run --outdir dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
+    "setup:telegram": "tsx scripts/set-telegram-webhook.ts",
+    "setup:discord": "tsx scripts/register-discord-commands.ts"
+  },
+  "dependencies": {
+    "hono": "^4.13.27"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.1.12",
+    "wrangler": "4.176.0"
+  }
+}

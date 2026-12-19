@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam rectangle {
+  BorderColor #475569
+  BackgroundColor #F8FAFC
+}
+database "Bounded TTL cache\n25 s · in-flight coalescing" as Cache
+rectangle "Shared command core\nvalidate · read · format" as Core
+rectangle "Worker adapters\nauth · parse · render · send" as Adapters
+rectangle "Telegram webhook\n/telegram/webhook" as Telegram
+rectangle "Discord interactions\n/discord/interactions" as Discord
+rectangle "pleb.trade\nfixed-origin GET API" as PlebTrade
+actor "Chat user" as User
+note right of Discord
+  Verify Ed25519, acknowledge
+  with type 5, then follow up
+  through the interaction webhook.
+end note
+User --> Telegram : slash command
+User --> Discord : application command
+Telegram --> Adapters : secret-token header
+Discord --> Adapters : signed raw body
+Adapters --> Core : CommandRequest
+Core --> Cache : cache key
+Cache --> PlebTrade : GET, 8 s timeout
+Adapters --> User : Telegram HTML or Discord embed
+@enduml

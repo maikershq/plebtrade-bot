@@ -1,0 +1,10 @@
+name = "plebtrade-bot"
+main = "src/worker.ts"
+compatibility_date = "2026-12-19"
+workers_dev = true
+
+[vars]
+PLEBTRADE_ORIGIN = "https://pleb.trade"
+
+[observability]
+enabled = true
